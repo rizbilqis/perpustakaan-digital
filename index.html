@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pustaka Nusa - Perpustakaan Digital</title>
+  <meta name="description" content="Perpustakaan digital: cari, pinjam, dan baca koleksi buku dari mana saja.">
+  <!-- Font dari Google Fonts (jika offline, otomatis memakai font cadangan) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand">Pustaka Nusa</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi utama">
+        <a href="#tentang">Tentang</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#kontak">Kontak</a>
+        <a href="#koleksi" class="badge-link">Pinjaman saya <span id="loanCount" class="count">0</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO -->
+    <section id="beranda" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Semua buku yang kamu cari, ada dalam satu rak digital.</h1>
+          <p>Telusuri ribuan judul, pinjam dalam satu klik, dan lanjutkan membaca kapan pun dari perangkatmu.</p>
+          <div class="hero-actions">
+            <a href="#koleksi" class="btn btn-primary">Jelajahi koleksi</a>
+            <a href="#tentang" class="btn btn-ghost">Pelajari layanan</a>
+          </div>
+        </div>
+        <!-- Rak buku dekoratif dari CSS (tanpa gambar) -->
+        <div class="shelf" aria-hidden="true">
+          <div class="spines">
+            <span style="--h:210px;--c:#2F5D62"></span>
+            <span style="--h:250px;--c:#E8A33D"></span>
+            <span style="--h:190px;--c:#1B2340"></span>
+            <span style="--h:230px;--c:#B8484B"></span>
+            <span style="--h:260px;--c:#5B7DB1"></span>
+            <span style="--h:200px;--c:#7A9E7E"></span>
+            <span style="--h:240px;--c:#1B2340"></span>
+            <span style="--h:215px;--c:#E8A33D"></span>
+          </div>
+          <div class="plank"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TENTANG -->
+    <section id="tentang" class="section">
+      <div class="container narrow">
+        <h2>Tentang Pustaka Nusa</h2>
+        <p>Pustaka Nusa adalah perpustakaan digital untuk pelajar, mahasiswa, dan masyarakat umum. Kami mengumpulkan buku fiksi, sains, sejarah, dan teknologi agar mudah ditemukan dan dipinjam tanpa antre.</p>
+        <ul class="stats">
+          <li><strong>12.000+</strong> judul buku</li>
+          <li><strong>3.500</strong> anggota aktif</li>
+          <li><strong>24 jam</strong> akses setiap hari</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 4. FITUR -->
+    <section id="fitur" class="section alt">
+      <div class="container">
+        <h2>Yang bisa kamu lakukan</h2>
+        <div class="features">
+          <article>
+            <h3>Cari cepat</h3>
+            <p>Ketik judul atau penulis, hasil langsung muncul tanpa memuat ulang halaman.</p>
+          </article>
+          <article>
+            <h3>Pinjam sekali klik</h3>
+            <p>Pilih buku, tekan Pinjam, dan buku masuk ke daftar pinjamanmu.</p>
+          </article>
+          <article>
+            <h3>Filter kategori</h3>
+            <p>Persempit pilihan berdasarkan fiksi, sains, sejarah, atau teknologi.</p>
+          </article>
+          <article>
+            <h3>Baca di mana saja</h3>
+            <p>Tampilan menyesuaikan layar ponsel, tablet, maupun komputer.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. KOLEKSI (konten utama) -->
+    <section id="koleksi" class="section">
+      <div class="container">
+        <h2>Koleksi buku</h2>
+        <div class="toolbar">
+          <label class="search">
+            <span class="sr-only">Cari judul atau penulis</span>
+            <input type="search" id="searchInput" placeholder="Cari judul atau penulis">
+          </label>
+          <div class="filters" id="filters" role="group" aria-label="Filter kategori">
+            <button class="chip active" data-category="Semua">Semua</button>
+            <button class="chip" data-category="Fiksi">Fiksi</button>
+            <button class="chip" data-category="Sains">Sains</button>
+            <button class="chip" data-category="Sejarah">Sejarah</button>
+            <button class="chip" data-category="Teknologi">Teknologi</button>
+          </div>
+        </div>
+        <p id="resultInfo" class="result-info" aria-live="polite"></p>
+        <div id="bookGrid" class="book-grid"></div>
+        <p id="emptyState" class="empty" hidden>Buku tidak ditemukan. Coba kata kunci lain atau pilih kategori Semua.</p>
+      </div>
+    </section>
+
+    <!-- 6. INFORMASI TAMBAHAN -->
+    <section id="informasi" class="section alt">
+      <div class="container info-grid">
+        <div>
+          <h2>Aturan peminjaman</h2>
+          <dl class="rules">
+            <div><dt>Durasi pinjam</dt><dd>14 hari, bisa diperpanjang 1 kali.</dd></div>
+            <div><dt>Batas pinjaman</dt><dd>Maksimal 3 buku sekaligus.</dd></div>
+            <div><dt>Jam layanan bantuan</dt><dd>Senin-Jumat, 08.00-16.00 WIB.</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h2>Pertanyaan umum</h2>
+          <details><summary>Apakah saya perlu mendaftar?</summary><p>Untuk contoh website ini, kamu bisa langsung meminjam tanpa akun.</p></details>
+          <details><summary>Bagaimana cara mengembalikan buku?</summary><p>Tekan tombol Kembalikan pada buku yang sedang kamu pinjam.</p></details>
+          <details><summary>Apakah data pinjaman tersimpan?</summary><p>Data hanya tersimpan di halaman ini dan akan hilang saat halaman dimuat ulang.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- KONTAK (form + validasi) -->
+    <section id="kontak" class="section">
+      <div class="container narrow">
+        <h2>Kirim saran buku</h2>
+        <p>Belum menemukan buku yang kamu cari? Beri tahu kami.</p>
+        <form id="suggestForm" novalidate>
+          <div class="field">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" autocomplete="name">
+            <small class="error" id="namaError"></small>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+            <small class="error" id="emailError"></small>
+          </div>
+          <div class="field">
+            <label for="pesan">Judul buku yang diusulkan</label>
+            <textarea id="pesan" name="pesan" rows="3"></textarea>
+            <small class="error" id="pesanError"></small>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim saran</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <strong class="brand">Pustaka Nusa</strong>
+        <p>Perpustakaan digital untuk semua pembaca.</p>
+      </div>
+      <nav aria-label="Navigasi footer">
+        <a href="#beranda">Beranda</a>
+        <a href="#koleksi">Koleksi</a>
+        <a href="#informasi">Informasi</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+      <p>Jl. Merdeka No. 10, Jakarta<br>halo@pustakanusa.example</p>
+    </div>
+    <p class="copy">&copy; 2026 Pustaka Nusa. Dibuat untuk tugas project.</p>
+  </footer>
+
+  <!-- Notifikasi (toast) -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
